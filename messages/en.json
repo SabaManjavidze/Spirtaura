@@ -1,0 +1,130 @@
+{
+  "Metadata": {
+    "siteName": "Spirtaura",
+    "siteDescription": "Craft distillery in the heart of Tbilisi — Chacha, Vodka, Gin, Absinthe",
+    "homeTitle": "Spirtaura — Craft Distillery in Tbilisi",
+    "productsTitle": "Our Spirits — Spirtaura",
+    "aboutTitle": "About — Spirtaura",
+    "whereToBuyTitle": "Where to Buy — Spirtaura",
+    "visitTitle": "Visit & Tasting — Spirtaura",
+    "contactTitle": "Contact — Spirtaura"
+  },
+  "Nav": {
+    "home": "Home",
+    "products": "Products",
+    "about": "About",
+    "whereToBuy": "Where to Buy",
+    "visit": "Visit",
+    "contact": "Contact",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "AgeGate": {
+    "question": "Are you of legal drinking age?",
+    "subtitle": "This site is about alcoholic beverages.",
+    "yes": "Yes, I am 18+",
+    "no": "No",
+    "blockedTitle": "Sorry",
+    "blockedMessage": "This site is only for adults of legal drinking age.",
+    "blockedCta": "Please leave this page"
+  },
+  "Consent": {
+    "message": "We use cookies for web analytics (Google Analytics). Your data is anonymised.",
+    "accept": "Accept",
+    "decline": "Decline"
+  },
+  "Footer": {
+    "ageStatement": "18+ only",
+    "copyright": "© {year} Spirtaura. All rights reserved.",
+    "findUs": "Find Us",
+    "followUs": "Follow Us",
+    "legal": "Legal"
+  },
+  "Home": {
+    "heroTagline": "Craft distillery in the heart of Tbilisi",
+    "ctaProducts": "Our Spirits",
+    "ctaVisit": "Visit Us",
+    "aboutSectionTitle": "Our Story",
+    "aboutTeaser": "Spirtaura was born in 2015 from two friends and a dream. Traditional Georgian methods, modern precision — we distil clean, honest spirits.",
+    "aboutLink": "Read Our Story",
+    "productsSectionTitle": "Our Spirits",
+    "productsIntro": "Chacha, Vodka, Gin, Absinthe — and the Versus premium line.",
+    "productsLink": "See All Spirits",
+    "buySectionTitle": "Where to Buy",
+    "buyInPersonLabel": "In Person",
+    "buyOnlineLabel": "Online",
+    "visitSectionTitle": "Taste at the Source",
+    "visitTeaser": "Visit our distillery — see how we work and taste straight from the still.",
+    "visitLink": "Plan a Visit"
+  },
+  "Products": {
+    "pageTitle": "Our Spirits",
+    "intro": "Every bottle is a meeting of Georgian tradition and modern craft.",
+    "abvLabel": "ABV",
+    "whereToBuyLink": "Where to buy",
+    "noImageAlt": "Spirtaura — photo coming soon",
+    "categories": {
+      "chacha": "Chacha",
+      "vodka": "Vodka",
+      "gin": "Gin",
+      "absinthe": "Absinthe",
+      "versus": "Versus Premium"
+    },
+    "backToProducts": "← Back to Products"
+  },
+  "About": {
+    "pageTitle": "About Us",
+    "findUs": "Come find us. At Dezerter Bazaar, on the corner of Tsereteli and King Tamar avenues."
+  },
+  "WhereToBuy": {
+    "pageTitle": "Where to Buy",
+    "inPersonTitle": "In Person — Our Shop",
+    "address": "5 Abastumani St. / Dezerter Bazaar",
+    "hoursLabel": "Opening Hours",
+    "chachaSign": "Look for the CHACHA sign",
+    "viewMap": "View on Map",
+    "onlineTitle": "Order Online",
+    "onlineDescription": "Order via delivery apps or our online shop",
+    "stockistsTitle": "Stocked At",
+    "noUrl": "URL coming soon",
+    "visitStore": "Visit"
+  },
+  "Visit": {
+    "pageTitle": "Visit & Tasting",
+    "tagline": "Taste at the Source",
+    "intro": "Visit the Spirtaura distillery — meet our team, see how we work, and taste our spirits straight from the source.",
+    "whatToExpectTitle": "What to Expect",
+    "whatToExpect": "A visit here is not a fixed-schedule tour. We are open, we show you the workspace, share the stories, and offer a tasting. For groups — reach out in advance.",
+    "hoursTitle": "Opening Hours",
+    "locationTitle": "Location",
+    "tripAdvisorTitle": "On TripAdvisor",
+    "tripAdvisorCta": "Read reviews",
+    "groupVisitTitle": "Group Visits",
+    "groupVisitCta": "Contact us for group visits"
+  },
+  "Contact": {
+    "pageTitle": "Contact / Wholesale",
+    "contactInfoTitle": "Get in Touch",
+    "emailLabel": "Email",
+    "phoneLabel": "Phone",
+    "addressLabel": "Address",
+    "formTitle": "Wholesale / HoReCa Inquiry",
+    "formSubtitle": "For bars, restaurants, and retail shops",
+    "nameLabel": "Name",
+    "businessLabel": "Business Name",
+    "emailFieldLabel": "Email",
+    "phoneFieldLabel": "Phone",
+    "messageLabel": "Message",
+    "submitButton": "Send Inquiry",
+    "submitting": "Sending...",
+    "successTitle": "Sent!",
+    "successMessage": "Thank you — we'll be in touch shortly.",
+    "errorMessage": "Something went wrong. Please try again or contact us directly.",
+    "requiredField": "Required",
+    "namePlaceholder": "Your name",
+    "businessPlaceholder": "Business name",
+    "emailPlaceholder": "you@example.com",
+    "phonePlaceholder": "+995 555 000 000",
+    "messagePlaceholder": "Tell us about your business, volume, spirit type..."
+  }
+}

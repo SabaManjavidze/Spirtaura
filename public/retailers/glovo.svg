@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <rect width="40" height="40" rx="10" fill="#FFC244"/>
+  <!-- bag body -->
+  <rect x="10" y="18" width="20" height="14" rx="2" fill="white"/>
+  <!-- bag handle -->
+  <path d="M15 18 v-4 a5 5 0 0 1 10 0 v4" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <!-- bag strap highlight -->
+  <rect x="10" y="18" width="20" height="4" rx="1" fill="rgba(0,0,0,0.08)"/>
+</svg>
