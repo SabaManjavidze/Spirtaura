@@ -3,18 +3,16 @@ import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
-import { products, getProductBySlug } from "@content/products";
+import AddToCartButton from "@/components/cart/AddToCartButton";
+import { defaultVariant, getCatalogProduct } from "@/lib/catalog";
+import { formatGel } from "@/lib/format";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
-
-export async function generateStaticParams() {
-  return products.map((p) => ({ slug: p.slug }));
-}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   const l = locale as "ka" | "en";
-  const product = getProductBySlug(slug);
+  const product = await getCatalogProduct(slug);
   if (!product) return {};
   return {
     title: product.name[l],
@@ -27,8 +25,12 @@ export default async function ProductDetailPage({ params }: Props) {
   const l = locale as "ka" | "en";
   const t = await getTranslations({ locale, namespace: "Products" });
 
-  const product = getProductBySlug(slug);
+  const product = await getCatalogProduct(slug);
   if (!product) notFound();
+
+  const variant = defaultVariant(product);
+  const hasPrice = variant !== undefined && variant.priceGel !== null;
+  const outOfStock = hasPrice && variant.stockQty <= 0;
 
   return (
     <div className="max-w-5xl mx-auto px-6 py-16">
@@ -57,9 +59,28 @@ export default async function ProductDetailPage({ params }: Props) {
           <h1 className="font-heading text-4xl mb-4">{product.name[l]}</h1>
           <span className="gold-divider" />
 
-          {product.abv !== undefined && (
-            <p className="text-sm text-gold tracking-wide mt-4 mb-6">
-              {t("abvLabel")}: {product.abv}%
+          <div className="flex items-baseline gap-4 mt-4 mb-6">
+            {product.abv !== null && (
+              <p className="text-sm text-gold tracking-wide">
+                {t("abvLabel")}: {product.abv}%
+              </p>
+            )}
+            {variant?.sizeMl && (
+              <p className="text-sm text-charcoal/50">{variant.sizeMl} ml</p>
+            )}
+          </div>
+
+          {hasPrice && (
+            <p className="mb-6">
+              {variant.compareAtPriceGel !== null &&
+                variant.compareAtPriceGel > (variant.priceGel ?? 0) && (
+                  <span className="text-base text-charcoal/40 line-through mr-3">
+                    {formatGel(variant.compareAtPriceGel)}
+                  </span>
+                )}
+              <span className="font-heading text-3xl tabular-nums">
+                {formatGel(variant.priceGel!)}
+              </span>
             </p>
           )}
 
@@ -75,26 +96,26 @@ export default async function ProductDetailPage({ params }: Props) {
             </div>
           )}
 
-          {product.whereToBuyUrl &&
-            !product.whereToBuyUrl.startsWith("TODO") && (
-              <a
-                href={product.whereToBuyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block mt-8 bg-charcoal text-cream px-8 py-3 text-xs tracking-widest uppercase hover:bg-gold transition-colors"
+          {/* Buy — or brochure fallback when no price is set */}
+          <div className="mt-8 flex flex-col sm:flex-row gap-4 sm:items-center">
+            {hasPrice && <AddToCartButton product={product} variant={variant} />}
+            {outOfStock && (
+              <p className="text-sm text-charcoal/50">{t("outOfStockNote")}</p>
+            )}
+            {!hasPrice && (
+              <Link
+                href="/where-to-buy"
+                className="inline-block bg-charcoal text-cream px-8 py-3 text-xs tracking-widest uppercase hover:bg-gold transition-colors"
               >
                 {t("whereToBuyLink")}
-              </a>
+              </Link>
             )}
+          </div>
 
-          {(!product.whereToBuyUrl ||
-            product.whereToBuyUrl.startsWith("TODO")) && (
-            <Link
-              href="/where-to-buy"
-              className="inline-block mt-8 bg-charcoal text-cream px-8 py-3 text-xs tracking-widest uppercase hover:bg-gold transition-colors"
-            >
-              {t("whereToBuyLink")}
-            </Link>
+          {hasPrice && (
+            <p className="mt-6 text-xs text-charcoal/45 leading-relaxed">
+              {t("deliveryNote")}
+            </p>
           )}
         </div>
       </div>

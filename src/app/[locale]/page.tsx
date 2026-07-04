@@ -7,7 +7,7 @@ import FadeIn from "@/components/ui/FadeIn";
 import ProductCard from "@/components/ProductCard";
 import JsonLd from "@/components/JsonLd";
 import SpirtauraWordmark from "@/components/Wordmark";
-import { products } from "@content/products";
+import { getCatalogProducts, type CatalogProduct } from "@/lib/catalog";
 import { getRetailersByType } from "@content/retailers";
 import { site } from "@content/site";
 
@@ -30,10 +30,11 @@ export default async function HomePage({ params }: Props) {
     ...getRetailersByType("online"),
   ];
 
+  const products = await getCatalogProducts();
   const categoryOrder = ["chacha", "vodka", "gin", "absinthe", "versus"] as const;
   const previewProducts = categoryOrder
     .map((cat) => products.find((p) => p.category === cat))
-    .filter(Boolean) as typeof products;
+    .filter(Boolean) as CatalogProduct[];
 
   return (
     <>

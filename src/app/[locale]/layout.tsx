@@ -12,6 +12,8 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import AgeGate from "@/components/AgeGate";
 import ConsentBanner from "@/components/ConsentBanner";
+import CartProvider from "@/components/cart/CartProvider";
+import CartDrawer from "@/components/cart/CartDrawer";
 import Analytics from "@/components/Analytics";
 import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 import "../globals.css";
@@ -129,15 +131,18 @@ export default async function LocaleLayout({
     <html lang={locale} className={fontVars}>
       <body className="flex flex-col min-h-screen">
         <NextIntlClientProvider messages={messages}>
-          <AgeGate />
-          <ConsentBanner />
-          <Analytics />
-          <VercelAnalytics />
-          <Header />
-          <main id="main-content" className="flex-1">
-            {children}
-          </main>
-          <Footer />
+          <CartProvider>
+            <AgeGate />
+            <ConsentBanner />
+            <Analytics />
+            <VercelAnalytics />
+            <Header />
+            <main id="main-content" className="flex-1">
+              {children}
+            </main>
+            <Footer />
+            <CartDrawer />
+          </CartProvider>
         </NextIntlClientProvider>
       </body>
     </html>

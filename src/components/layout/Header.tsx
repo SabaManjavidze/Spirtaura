@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import LanguageToggle from "./LanguageToggle";
 import SpirtauraWordmark from "../Wordmark";
+import CartButton from "../cart/CartButton";
 
 const NAV_LINKS = [
   { key: "products", href: "/products" },
@@ -71,8 +72,9 @@ export default function Header() {
           </nav>
 
           {/* Right side */}
-          <div className="flex items-center gap-4 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             <LanguageToggle />
+            <CartButton />
             {/* Mobile hamburger */}
             <button
               type="button"

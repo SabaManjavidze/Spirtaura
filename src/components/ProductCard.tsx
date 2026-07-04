@@ -3,10 +3,12 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
-import type { Product } from "@content/products";
+import AddToCartButton from "@/components/cart/AddToCartButton";
+import { formatGel } from "@/lib/format";
+import { defaultVariant, type CatalogProduct } from "@/lib/catalog/types";
 
 type Props = {
-  product: Product;
+  product: CatalogProduct;
   locale: "ka" | "en";
   abvLabel: string;
   categoryLabel?: string;
@@ -18,6 +20,9 @@ export default function ProductCard({
   abvLabel,
   categoryLabel,
 }: Props) {
+  const variant = defaultVariant(product);
+  const hasPrice = variant !== undefined && variant.priceGel !== null;
+
   return (
     <motion.div
       whileHover={{ y: -6 }}
@@ -55,10 +60,28 @@ export default function ProductCard({
           <p className="text-sm text-charcoal/70 line-clamp-2 leading-relaxed flex-1">
             {product.shortDescription[locale]}
           </p>
-          {product.abv !== undefined && (
-            <p className="text-xs text-gold mt-3 tracking-wide">
-              {abvLabel}: {product.abv}%
-            </p>
+          <div className="flex items-baseline justify-between mt-3 gap-2">
+            {product.abv !== null && (
+              <p className="text-xs text-gold tracking-wide">
+                {abvLabel}: {product.abv}%
+              </p>
+            )}
+            {hasPrice && (
+              <p className="text-base font-medium tabular-nums ml-auto">
+                {variant.compareAtPriceGel !== null &&
+                  variant.compareAtPriceGel > (variant.priceGel ?? 0) && (
+                    <span className="text-xs text-charcoal/40 line-through mr-2">
+                      {formatGel(variant.compareAtPriceGel)}
+                    </span>
+                  )}
+                {formatGel(variant.priceGel!)}
+              </p>
+            )}
+          </div>
+          {hasPrice && (
+            <div className="mt-3">
+              <AddToCartButton product={product} variant={variant} size="compact" />
+            </div>
           )}
         </div>
       </Link>

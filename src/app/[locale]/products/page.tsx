@@ -1,11 +1,19 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import ProductCard from "@/components/ProductCard";
-import { products } from "@content/products";
+import { getCatalogProducts } from "@/lib/catalog";
 
 type Props = { params: Promise<{ locale: string }> };
 
-const CATEGORIES = ["vodka", "chacha", "versus", "absinthe", "gin"] as const;
+const CATEGORIES = [
+  "vodka",
+  "chacha",
+  "versus",
+  "absinthe",
+  "gin",
+  "gift",
+  "accessory",
+] as const;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
@@ -18,12 +26,13 @@ export default async function ProductsPage({ params }: Props) {
   const l = locale as "ka" | "en";
   const t = await getTranslations({ locale, namespace: "Products" });
 
-  // Flatten all products in category order.
-  // Tag the first product of each category so it gets a label badge.
+  const products = await getCatalogProducts();
+
+  // Flatten all products in category order, each tagged with its label badge.
   const orderedProducts = CATEGORIES.flatMap((cat) =>
     products
       .filter((p) => p.category === cat)
-      .map((p, i) => ({
+      .map((p) => ({
         product: p,
         categoryLabel: t(`categories.${cat}`),
       })),
@@ -42,7 +51,7 @@ export default async function ProductsPage({ params }: Props) {
         </p>
       </div>
 
-      {/* Single continuous grid — category label badge on the first card of each group */}
+      {/* Single continuous grid — category label badge on each card */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {orderedProducts.map(({ product, categoryLabel }) => (
           <ProductCard
