@@ -18,7 +18,16 @@ const CATEGORIES = [
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Metadata" });
-  return { title: t("productsTitle") };
+  return {
+    title: t("productsTitle"),
+    description:
+      locale === "ka"
+        ? "Spirtaura-ს კრაფტული სპირტები: ჭაჭა, არაყი, ჯინი და აბსენტი თბილისიდან."
+        : "Explore Spirtaura’s craft spirits: chacha, vodka, gin and absinthe from Tbilisi.",
+    alternates: {
+      canonical: `https://spirtaura.com/${locale}/products`,
+    },
+  };
 }
 
 export default async function ProductsPage({ params }: Props) {

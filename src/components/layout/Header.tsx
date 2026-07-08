@@ -74,7 +74,7 @@ export default function Header() {
           {/* Right side */}
           <div className="flex items-center gap-2 shrink-0">
             <LanguageToggle />
-            <CartButton />
+            {/* <CartButton /> */}
             {/* Mobile hamburger */}
             <button
               type="button"

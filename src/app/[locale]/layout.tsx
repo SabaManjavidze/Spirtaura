@@ -16,6 +16,7 @@ import CartProvider from "@/components/cart/CartProvider";
 import CartDrawer from "@/components/cart/CartDrawer";
 import Analytics from "@/components/Analytics";
 import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
+import { getSiteUrl } from "@/lib/seo";
 import "../globals.css";
 
 // Elegant Latin serif for headings.
@@ -51,7 +52,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Metadata" });
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  const siteUrl = getSiteUrl();
 
   return {
     metadataBase: new URL(siteUrl),
@@ -61,7 +62,7 @@ export async function generateMetadata({
     },
     description: t("siteDescription"),
     alternates: {
-      canonical: `/${locale}`,
+      canonical: `${siteUrl}/${locale}`,
       languages: {
         ka: `${siteUrl}/ka`,
         en: `${siteUrl}/en`,
@@ -70,10 +71,20 @@ export async function generateMetadata({
     },
     openGraph: {
       siteName: t("siteName"),
+      title: t("homeTitle"),
+      description: t("siteDescription"),
       locale: locale === "ka" ? "ka_GE" : "en_US",
       alternateLocale: locale === "ka" ? "en_US" : "ka_GE",
       type: "website",
       url: `${siteUrl}/${locale}`,
+      images: [
+        {
+          url: `${siteUrl}/favicon/apple-touch-icon.png`,
+          width: 180,
+          height: 180,
+          alt: t("siteName"),
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",

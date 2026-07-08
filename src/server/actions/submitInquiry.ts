@@ -1,10 +1,10 @@
-'use server';
+"use server";
 
 // tRPC-ready server boundary.
 // This function is designed to become a tRPC mutation procedure later;
 // keep the signature stable and the logic self-contained.
 
-import { Resend } from 'resend';
+import { Resend } from "resend";
 
 export type InquiryPayload = {
   name: string;
@@ -29,8 +29,12 @@ export async function submitInquiry(
   }
 
   // Basic server-side validation.
-  if (!payload.name.trim() || !payload.email.trim() || !payload.message.trim()) {
-    return { success: false, error: 'Missing required fields' };
+  if (
+    !payload.name.trim() ||
+    !payload.email.trim() ||
+    !payload.message.trim()
+  ) {
+    return { success: false, error: "Missing required fields" };
   }
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -41,27 +45,27 @@ export async function submitInquiry(
       const resend = new Resend(apiKey);
       await resend.emails.send({
         // TODO: replace with a verified sending domain once spirtaura.com is set up in Resend
-        from: 'Spirtaura Website <noreply@spirtaura.com>',
+        from: "Spirtaura Website <onboarding@resend.dev>",
         to: toEmail,
         subject: `Wholesale inquiry — ${payload.business || payload.name}`,
         text: [
           `Name:     ${payload.name}`,
-          `Business: ${payload.business || '—'}`,
+          `Business: ${payload.business || "—"}`,
           `Email:    ${payload.email}`,
-          `Phone:    ${payload.phone || '—'}`,
-          '',
+          `Phone:    ${payload.phone || "—"}`,
+          "",
           payload.message,
-        ].join('\n'),
+        ].join("\n"),
       });
       return { success: true };
     } catch (err) {
-      console.error('[submitInquiry] Resend error:', err);
-      return { success: false, error: 'Email delivery failed' };
+      console.error("[submitInquiry] Resend error:", err);
+      return { success: false, error: "Email delivery failed" };
     }
   }
 
   // Fallback: log to server console (dev mode or missing env vars).
-  console.log('[submitInquiry] New wholesale inquiry (no email configured):', {
+  console.log("[submitInquiry] New wholesale inquiry (no email configured):", {
     name: payload.name,
     business: payload.business,
     email: payload.email,

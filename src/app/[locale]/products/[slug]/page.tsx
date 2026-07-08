@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import AddToCartButton from "@/components/cart/AddToCartButton";
 import { defaultVariant, getCatalogProduct } from "@/lib/catalog";
 import { formatGel } from "@/lib/format";
+import { buildProductSchema, getProductMetaDescription } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -16,7 +17,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!product) return {};
   return {
     title: product.name[l],
-    description: product.shortDescription[l],
+    description: getProductMetaDescription(product, l),
+    alternates: {
+      canonical: `https://spirtaura.com/${locale}/products/${slug}`,
+    },
   };
 }
 
@@ -32,8 +36,18 @@ export default async function ProductDetailPage({ params }: Props) {
   const hasPrice = variant !== undefined && variant.priceGel !== null;
   const outOfStock = hasPrice && variant.stockQty <= 0;
 
+  const productSchema = buildProductSchema(
+    product,
+    l,
+    `https://spirtaura.com/${locale}/products/${slug}`,
+  );
+
   return (
     <div className="max-w-5xl mx-auto px-6 py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
+      />
       <Link
         href="/products"
         className="text-xs tracking-widest uppercase text-charcoal/50 hover:text-gold transition-colors mb-10 block"
@@ -98,7 +112,9 @@ export default async function ProductDetailPage({ params }: Props) {
 
           {/* Buy — or brochure fallback when no price is set */}
           <div className="mt-8 flex flex-col sm:flex-row gap-4 sm:items-center">
-            {hasPrice && <AddToCartButton product={product} variant={variant} />}
+            {hasPrice && (
+              <AddToCartButton product={product} variant={variant} />
+            )}
             {outOfStock && (
               <p className="text-sm text-charcoal/50">{t("outOfStockNote")}</p>
             )}
