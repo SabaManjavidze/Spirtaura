@@ -57,6 +57,16 @@
     "visitTeaser": "Visit our distillery — see how we work and taste straight from the still.",
     "visitLink": "Plan a Visit"
   },
+  "Social": {
+    "eyebrow": "Share Your Spirtaura",
+    "headline": "Tag us.\nJoin the craft.",
+    "followUs": "Follow Us",
+    "followAria": "Follow Spirtaura on social media",
+    "modalTitle": "Follow Spirtaura",
+    "close": "Close",
+    "instagramAria": "Follow Spirtaura on Instagram",
+    "facebookAria": "Follow Spirtaura on Facebook"
+  },
   "Products": {
     "pageTitle": "Our Spirits",
     "intro": "Every bottle is a meeting of Georgian tradition and modern craft.",

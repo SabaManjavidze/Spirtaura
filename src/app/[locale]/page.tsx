@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import AnimatedHero from "@/components/ui/AnimatedHero";
 import FadeIn from "@/components/ui/FadeIn";
 import ProductCard from "@/components/ProductCard";
+import SocialSection from "@/components/SocialSection";
 import JsonLd from "@/components/JsonLd";
 import SpirtauraWordmark from "@/components/Wordmark";
 import { getCatalogProducts, type CatalogProduct } from "@/lib/catalog";
@@ -16,7 +17,13 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Metadata" });
-  return { title: t("homeTitle"), description: t("siteDescription") };
+  return {
+    title: t("homeTitle"),
+    description: t("siteDescription"),
+    alternates: {
+      canonical: `https://spirtaura.com/${locale}`,
+    },
+  };
 }
 
 export default async function HomePage({ params }: Props) {
@@ -31,7 +38,13 @@ export default async function HomePage({ params }: Props) {
   ];
 
   const products = await getCatalogProducts();
-  const categoryOrder = ["chacha", "vodka", "gin", "absinthe", "versus"] as const;
+  const categoryOrder = [
+    "chacha",
+    "vodka",
+    "gin",
+    "absinthe",
+    "versus",
+  ] as const;
   const previewProducts = categoryOrder
     .map((cat) => products.find((p) => p.category === cat))
     .filter(Boolean) as CatalogProduct[];
@@ -46,29 +59,6 @@ export default async function HomePage({ params }: Props) {
         ctaProducts={t("ctaProducts")}
         ctaVisit={t("ctaVisit")}
       />
-
-      {/* ── About teaser ──────────────────────────────────────────── */}
-      <section className="py-24 px-6">
-        <FadeIn className="max-w-2xl mx-auto text-center">
-          <p className="text-xs tracking-widest uppercase text-gold mb-4">
-            {t("aboutSectionTitle")}
-          </p>
-          <h2 className="font-heading text-4xl sm:text-5xl mb-6 leading-tight">
-            <SpirtauraWordmark className="text-4xl sm:text-5xl" />
-          </h2>
-          <span className="gold-divider mx-auto" />
-          <p className="mt-6 text-charcoal/75 leading-relaxed text-lg">
-            {t("aboutTeaser")}
-          </p>
-          <Link
-            href="/about"
-            className="inline-flex items-center gap-2 mt-8 text-xs tracking-widest uppercase text-gold hover:gap-3 transition-all duration-300"
-          >
-            {t("aboutLink")}
-            <span aria-hidden>→</span>
-          </Link>
-        </FadeIn>
-      </section>
 
       {/* ── Product range preview ─────────────────────────────────── */}
       <section className="bg-cream-dark py-24">
@@ -94,6 +84,28 @@ export default async function HomePage({ params }: Props) {
               </FadeIn>
             ))}
           </div>
+          {/* ── About teaser ──────────────────────────────────────────── */}
+          <section className="py-24 px-6">
+            <FadeIn className="max-w-2xl mx-auto text-center">
+              <p className="text-xs tracking-widest uppercase text-gold mb-4">
+                {t("aboutSectionTitle")}
+              </p>
+              <h2 className="font-heading text-4xl sm:text-5xl mb-6 leading-tight">
+                <SpirtauraWordmark className="text-4xl sm:text-5xl" />
+              </h2>
+              <span className="gold-divider mx-auto" />
+              <p className="mt-6 text-charcoal/75 leading-relaxed text-lg">
+                {t("aboutTeaser")}
+              </p>
+              <Link
+                href="/about"
+                className="inline-flex items-center gap-2 mt-8 text-xs tracking-widest uppercase text-gold hover:gap-3 transition-all duration-300"
+              >
+                {t("aboutLink")}
+                <span aria-hidden>→</span>
+              </Link>
+            </FadeIn>
+          </section>
 
           <FadeIn className="text-center mt-12">
             <Link
@@ -105,6 +117,9 @@ export default async function HomePage({ params }: Props) {
           </FadeIn>
         </div>
       </section>
+
+      {/* ── Social / Follow us ────────────────────────────────────── */}
+      <SocialSection />
 
       {/* ── Where to buy ──────────────────────────────────────────── */}
       <section className="py-24 px-6">
