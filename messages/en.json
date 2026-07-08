@@ -43,6 +43,9 @@
   },
   "Home": {
     "heroTagline": "Craft distillery in the heart of Tbilisi",
+    "locatorEyebrow": "Store Locator",
+    "locatorHeadline": "Find a\nbottle.",
+    "locatorCta": "Find a store",
     "ctaProducts": "Our Spirits",
     "ctaVisit": "Visit Us",
     "aboutSectionTitle": "Our Story",

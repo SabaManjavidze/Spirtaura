@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
-import AnimatedHero from "@/components/ui/AnimatedHero";
+import StoreLocatorBanner from "@/components/StoreLocatorBanner";
 import FadeIn from "@/components/ui/FadeIn";
 import ProductCard from "@/components/ProductCard";
 import SocialSection from "@/components/SocialSection";
@@ -53,11 +53,12 @@ export default async function HomePage({ params }: Props) {
     <>
       <JsonLd />
 
-      {/* ── Hero ──────────────────────────────────────────────────── */}
-      <AnimatedHero
+      {/* ── Store locator banner (replaces hero per redesign brief) ── */}
+      <StoreLocatorBanner
+        eyebrow={t("locatorEyebrow")}
+        headline={t("locatorHeadline")}
         tagline={t("heroTagline")}
-        ctaProducts={t("ctaProducts")}
-        ctaVisit={t("ctaVisit")}
+        ctaLabel={t("locatorCta")}
       />
 
       {/* ── Product range preview ─────────────────────────────────── */}
