@@ -72,9 +72,18 @@ export default function SocialSection() {
 
           {/* Decorative bottles, right side, varied tilt */}
           <div aria-hidden className="absolute inset-0 pointer-events-none">
-            <BottleShape className="absolute right-[6%] bottom-[8%] w-20 sm:w-24 rotate-[-8deg] text-cream/25" />
-            <BottleShape className="absolute right-[19%] -bottom-[6%] w-16 sm:w-20 rotate-[10deg] text-gold/35 hidden sm:block" />
-            <BottleShape className="absolute right-[30%] bottom-[22%] w-12 sm:w-14 rotate-[18deg] text-gold/20 hidden md:block" />
+            <BottleShape
+              tilt={-8}
+              className="absolute right-[6%] bottom-[8%] w-20 sm:w-24 text-cream/25"
+            />
+            <BottleShape
+              tilt={10}
+              className="absolute right-[19%] -bottom-[6%] w-16 sm:w-20 text-gold/35 hidden sm:block"
+            />
+            <BottleShape
+              tilt={18}
+              className="absolute right-[30%] bottom-[22%] w-12 sm:w-14 text-gold/20 hidden md:block"
+            />
           </div>
 
           {/* Content — bottom-left */}
@@ -89,6 +98,8 @@ export default function SocialSection() {
               <PillButton
                 label={t("followUs")}
                 ariaLabel={t("followAria")}
+                variant="cream"
+                badge="dark"
                 onClick={() => setIsOpen(true)}
               />
             </div>
