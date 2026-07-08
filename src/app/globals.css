@@ -108,6 +108,14 @@
     margin-block: 1.25rem;
   }
 
+  /* ── Scrollbar-less scroll regions (carousels) ─────────────────── */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
   /* ── Hover lift ─────────────────────────────────────────────────── */
   .hover-lift {
     transition:

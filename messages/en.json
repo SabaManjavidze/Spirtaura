@@ -46,6 +46,8 @@
     "locatorEyebrow": "Store Locator",
     "locatorHeadline": "Find a\nbottle.",
     "locatorCta": "Find a store",
+    "carouselLabel": "Product carousel",
+    "filterLabel": "Filter products by category",
     "ctaProducts": "Our Spirits",
     "ctaVisit": "Visit Us",
     "aboutSectionTitle": "Our Story",
@@ -78,6 +80,7 @@
     "whereToBuyLink": "Where to buy",
     "noImageAlt": "Spirtaura — photo coming soon",
     "categories": {
+      "all": "All",
       "chacha": "Chacha",
       "vodka": "Vodka",
       "gin": "Gin",

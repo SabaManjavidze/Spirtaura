@@ -4,8 +4,10 @@ import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import StoreLocatorBanner from "@/components/StoreLocatorBanner";
 import FadeIn from "@/components/ui/FadeIn";
-import ProductCard from "@/components/ProductCard";
+import ProductShowcase from "@/components/ProductShowcase";
 import SocialSection from "@/components/SocialSection";
+import SectionHeading from "@/components/ui/SectionHeading";
+import PillButton from "@/components/ui/PillButton";
 import JsonLd from "@/components/JsonLd";
 import SpirtauraWordmark from "@/components/Wordmark";
 import { getCatalogProducts, type CatalogProduct } from "@/lib/catalog";
@@ -45,9 +47,13 @@ export default async function HomePage({ params }: Props) {
     "absinthe",
     "versus",
   ] as const;
-  const previewProducts = categoryOrder
-    .map((cat) => products.find((p) => p.category === cat))
-    .filter(Boolean) as CatalogProduct[];
+  // Carousel order: the five spirit families first, anything else after.
+  const showcaseProducts: CatalogProduct[] = [
+    ...categoryOrder.flatMap((cat) => products.filter((p) => p.category === cat)),
+    ...products.filter(
+      (p) => !(categoryOrder as readonly string[]).includes(p.category),
+    ),
+  ];
 
   return (
     <>
@@ -61,62 +67,54 @@ export default async function HomePage({ params }: Props) {
         ctaLabel={t("locatorCta")}
       />
 
-      {/* ── Product range preview ─────────────────────────────────── */}
-      <section className="bg-cream-dark py-24">
+      {/* ── Product showcase ──────────────────────────────────────── */}
+      <section className="py-20">
         <div className="max-w-6xl mx-auto px-6">
-          <FadeIn className="text-center mb-14">
-            <p className="text-xs tracking-widest uppercase text-charcoal/40 mb-3">
-              {t("productsIntro")}
-            </p>
-            <h2 className="font-heading text-4xl sm:text-5xl">
-              {t("productsSectionTitle")}
-            </h2>
-            <span className="gold-divider mx-auto" />
+          <FadeIn>
+            <SectionHeading
+              eyebrow={t("productsIntro")}
+              title={t("productsSectionTitle")}
+            />
           </FadeIn>
-
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-            {previewProducts.map((product, i) => (
-              <FadeIn key={product.slug} delay={i * 0.08}>
-                <ProductCard
-                  product={product}
-                  locale={l}
-                  abvLabel={tp("abvLabel")}
-                />
-              </FadeIn>
-            ))}
-          </div>
-          {/* ── About teaser ──────────────────────────────────────────── */}
-          <section className="py-24 px-6">
-            <FadeIn className="max-w-2xl mx-auto text-center">
-              <p className="text-xs tracking-widest uppercase text-gold mb-4">
-                {t("aboutSectionTitle")}
-              </p>
-              <h2 className="font-heading text-4xl sm:text-5xl mb-6 leading-tight">
-                <SpirtauraWordmark className="text-4xl sm:text-5xl" />
-              </h2>
-              <span className="gold-divider mx-auto" />
-              <p className="mt-6 text-charcoal/75 leading-relaxed text-lg">
-                {t("aboutTeaser")}
-              </p>
-              <Link
-                href="/about"
-                className="inline-flex items-center gap-2 mt-8 text-xs tracking-widest uppercase text-gold hover:gap-3 transition-all duration-300"
-              >
-                {t("aboutLink")}
-                <span aria-hidden>→</span>
-              </Link>
-            </FadeIn>
-          </section>
-
-          <FadeIn className="text-center mt-12">
-            <Link
+          <ProductShowcase
+            products={showcaseProducts}
+            locale={l}
+            abvLabel={tp("abvLabel")}
+            carouselLabel={t("carouselLabel")}
+            filterLabel={t("filterLabel")}
+          />
+          <FadeIn className="text-center mt-10">
+            <PillButton
+              label={t("productsLink")}
               href="/products"
-              className="inline-block bg-charcoal text-cream px-10 py-3.5 text-xs tracking-widest uppercase hover:bg-gold transition-colors duration-300"
-            >
-              {t("productsLink")}
-            </Link>
+              variant="dark"
+              badge="gold"
+            />
           </FadeIn>
         </div>
+      </section>
+
+      {/* ── About teaser (becomes a teaser card in the next step) ──── */}
+      <section className="py-20 px-6 bg-cream-dark">
+        <FadeIn className="max-w-2xl mx-auto text-center">
+          <p className="text-xs tracking-widest uppercase text-gold mb-4">
+            {t("aboutSectionTitle")}
+          </p>
+          <h2 className="font-heading text-4xl sm:text-5xl mb-6 leading-tight">
+            <SpirtauraWordmark className="text-4xl sm:text-5xl" />
+          </h2>
+          <span className="gold-divider mx-auto" />
+          <p className="mt-6 text-charcoal/75 leading-relaxed text-lg">
+            {t("aboutTeaser")}
+          </p>
+          <Link
+            href="/about"
+            className="inline-flex items-center gap-2 mt-8 text-xs tracking-widest uppercase text-gold hover:gap-3 transition-all duration-300"
+          >
+            {t("aboutLink")}
+            <span aria-hidden>→</span>
+          </Link>
+        </FadeIn>
       </section>
 
       {/* ── Social / Follow us ────────────────────────────────────── */}

@@ -46,6 +46,8 @@
     "locatorEyebrow": "მაღაზიის მოძებნა",
     "locatorHeadline": "იპოვეთ\nბოთლი.",
     "locatorCta": "იპოვეთ მაღაზია",
+    "carouselLabel": "პროდუქტების კარუსელი",
+    "filterLabel": "პროდუქტების გაფილტვრა კატეგორიით",
     "ctaProducts": "ჩვენი სასმელები",
     "ctaVisit": "გვესტუმრეთ",
     "aboutSectionTitle": "ჩვენს შესახებ",
@@ -78,6 +80,7 @@
     "whereToBuyLink": "სად შეიძინოთ",
     "noImageAlt": "სპირტაურა — ფოტო მალე",
     "categories": {
+      "all": "ყველა",
       "chacha": "ჭაჭა",
       "vodka": "არაყი",
       "gin": "ჯინი",

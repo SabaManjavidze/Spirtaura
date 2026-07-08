@@ -12,6 +12,8 @@ type Props = {
   locale: "ka" | "en";
   abvLabel: string;
   categoryLabel?: string;
+  /** Gold accent border for the premium line (Versus). */
+  featured?: boolean;
 };
 
 export default function ProductCard({
@@ -19,6 +21,7 @@ export default function ProductCard({
   locale,
   abvLabel,
   categoryLabel,
+  featured = false,
 }: Props) {
   const variant = defaultVariant(product);
   const hasPrice = variant !== undefined && variant.priceGel !== null;
@@ -31,7 +34,9 @@ export default function ProductCard({
     >
       <Link
         href={`/products/${product.slug}`}
-        className="group flex flex-col h-full bg-cream-dark hover:shadow-xl transition-shadow duration-300 focus-visible:outline-2 focus-visible:outline-gold"
+        className={`group flex flex-col h-full bg-white rounded-card overflow-hidden hover:shadow-xl transition-shadow duration-300 focus-visible:outline-2 focus-visible:outline-gold ${
+          featured ? "border border-gold/60" : ""
+        }`}
       >
         <div className="relative aspect-2/3 overflow-hidden bg-cream-dark">
           <Image
