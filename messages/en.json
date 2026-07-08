@@ -39,7 +39,9 @@
     "copyright": "© {year} Spirtaura. All rights reserved.",
     "findUs": "Find Us",
     "followUs": "Follow Us",
-    "legal": "Legal"
+    "legal": "Legal",
+    "orderOnline": "Order Online",
+    "responsibleDrinking": "Please drink responsibly"
   },
   "Home": {
     "heroTagline": "Craft distillery in the heart of Tbilisi",
@@ -59,6 +61,7 @@
     "buySectionTitle": "Where to Buy",
     "buyInPersonLabel": "In Person",
     "buyOnlineLabel": "Online",
+    "visitEyebrow": "Visit & Tasting",
     "visitSectionTitle": "Taste at the Source",
     "visitTeaser": "Visit our distillery — see how we work and taste straight from the still.",
     "visitLink": "Plan a Visit"
