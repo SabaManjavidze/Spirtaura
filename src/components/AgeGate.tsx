@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
+import PillButton from "@/components/ui/PillButton";
 
 type Status = "loading" | "pending" | "verified" | "blocked";
 
@@ -59,7 +60,7 @@ export default function AgeGate() {
       aria-labelledby="age-gate-title"
       className="fixed inset-0 z-[100] flex items-center justify-center bg-charcoal/90 backdrop-blur-sm px-4"
     >
-      <div className="bg-cream text-charcoal text-center px-10 py-12 max-w-sm w-full rounded-sm shadow-2xl">
+      <div className="bg-cream text-charcoal text-center px-10 py-12 max-w-sm w-full rounded-card shadow-2xl">
         <Image
           src="/logo.png"
           alt="Spirtaura"
@@ -72,19 +73,21 @@ export default function AgeGate() {
           {t("question")}
         </h2>
         <p className="text-charcoal/60 text-sm mb-8">{t("subtitle")}</p>
-        <div className="flex gap-3 justify-center">
-          <button
+        <div className="flex flex-col sm:flex-row gap-3 justify-center">
+          <PillButton
+            label={t("yes")}
             onClick={handleYes}
-            className="flex-1 bg-charcoal text-cream py-3 px-6 text-sm tracking-widest uppercase hover:bg-gold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-gold"
-          >
-            {t("yes")}
-          </button>
-          <button
+            variant="dark"
+            badge="none"
+            className="justify-center"
+          />
+          <PillButton
+            label={t("no")}
             onClick={handleNo}
-            className="flex-1 border border-charcoal/30 text-charcoal/70 py-3 px-6 text-sm tracking-widest uppercase hover:border-charcoal transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-charcoal"
-          >
-            {t("no")}
-          </button>
+            variant="outline"
+            badge="none"
+            className="justify-center"
+          />
         </div>
       </div>
     </div>

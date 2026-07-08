@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
+import PillButton from '@/components/ui/PillButton';
 
 const STORAGE_KEY = 'spirtaura_analytics_consent';
 
@@ -30,22 +31,22 @@ export default function ConsentBanner() {
     <div
       role="region"
       aria-label="Cookie consent"
-      className="fixed bottom-0 inset-x-0 z-50 bg-charcoal text-cream"
+      className="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:right-6 sm:max-w-md z-50 bg-charcoal text-cream rounded-card shadow-2xl"
     >
-      <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-start sm:items-center gap-4 px-6 py-4">
-        <p className="flex-1 text-sm text-cream/80">{t('message')}</p>
-        <div className="flex gap-3 shrink-0">
+      <div className="flex flex-col items-start gap-4 px-6 py-5">
+        <p className="text-sm text-cream/80">{t('message')}</p>
+        <div className="flex items-center gap-4">
+          <PillButton
+            label={t('accept')}
+            onClick={() => dismiss('accepted')}
+            variant="gold"
+            badge="none"
+          />
           <button
             onClick={() => dismiss('declined')}
             className="text-sm text-cream/60 hover:text-cream underline underline-offset-2 transition-colors"
           >
             {t('decline')}
-          </button>
-          <button
-            onClick={() => dismiss('accepted')}
-            className="bg-gold text-charcoal text-sm px-5 py-2 tracking-widest uppercase font-medium hover:opacity-90 transition-opacity"
-          >
-            {t('accept')}
           </button>
         </div>
       </div>
