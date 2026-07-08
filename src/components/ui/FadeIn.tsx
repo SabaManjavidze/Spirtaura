@@ -1,6 +1,6 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import type { ReactNode } from 'react';
 
 type Props = {
@@ -20,8 +20,10 @@ export default function FadeIn({
   className,
   amount = 0.15,
 }: Props) {
-  const y = direction === 'up' ? 32 : direction === 'down' ? -32 : 0;
-  const x = direction === 'left' ? 32 : direction === 'right' ? -32 : 0;
+  // Reduced motion: fade only, no movement.
+  const reduceMotion = useReducedMotion();
+  const y = reduceMotion ? 0 : direction === 'up' ? 32 : direction === 'down' ? -32 : 0;
+  const x = reduceMotion ? 0 : direction === 'left' ? 32 : direction === 'right' ? -32 : 0;
 
   return (
     <motion.div
