@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import type { PointerEvent as ReactPointerEvent } from "react";
 import { useTranslations } from "next-intl";
 import ProductCard from "@/components/ProductCard";
 import type { CatalogProduct } from "@/lib/catalog/types";
@@ -33,6 +34,50 @@ export default function ProductShowcase({
 
   const filtered =
     filter === "all" ? products : products.filter((p) => p.category === filter);
+
+  // Mouse drag-to-scroll. Touch keeps native momentum scrolling, so we only
+  // hijack the mouse. `moved` suppresses the click on a card after a drag.
+  const scrollerRef = useRef<HTMLUListElement>(null);
+  const drag = useRef({ active: false, startX: 0, startLeft: 0, moved: false });
+
+  const onPointerDown = (e: ReactPointerEvent<HTMLUListElement>) => {
+    if (e.pointerType !== "mouse") return;
+    const el = scrollerRef.current;
+    if (!el) return;
+    drag.current = {
+      active: true,
+      startX: e.clientX,
+      startLeft: el.scrollLeft,
+      moved: false,
+    };
+    el.style.scrollSnapType = "none";
+    el.setPointerCapture(e.pointerId);
+  };
+
+  const onPointerMove = (e: ReactPointerEvent<HTMLUListElement>) => {
+    const el = scrollerRef.current;
+    if (!el || !drag.current.active) return;
+    const dx = e.clientX - drag.current.startX;
+    if (Math.abs(dx) > 4) drag.current.moved = true;
+    el.scrollLeft = drag.current.startLeft - dx;
+  };
+
+  const endDrag = (e: ReactPointerEvent<HTMLUListElement>) => {
+    const el = scrollerRef.current;
+    if (!el || !drag.current.active) return;
+    drag.current.active = false;
+    el.style.scrollSnapType = "";
+    if (el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId);
+  };
+
+  const onClickCapture = (e: React.MouseEvent) => {
+    // Swallow the click that ends a drag so cards don't navigate.
+    if (drag.current.moved) {
+      e.preventDefault();
+      e.stopPropagation();
+      drag.current.moved = false;
+    }
+  };
 
   return (
     <div>
@@ -67,12 +112,18 @@ export default function ProductShowcase({
         })}
       </div>
 
-      {/* Scroll-snap carousel */}
+      {/* Scroll-snap carousel — native touch scroll + mouse drag-to-scroll */}
       <ul
+        ref={scrollerRef}
         role="list"
         tabIndex={0}
         aria-label={carouselLabel}
-        className="mt-10 flex gap-4 overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-6 px-6 scroll-px-6 pb-2 focus-visible:outline-2 focus-visible:outline-gold"
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onClickCapture={onClickCapture}
+        className="mt-10 flex gap-4 overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-6 px-6 scroll-px-6 pb-2 select-none cursor-grab active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-gold"
       >
         {filtered.map((p) => (
           <li key={p.slug} className="snap-start shrink-0 w-60 sm:w-64">

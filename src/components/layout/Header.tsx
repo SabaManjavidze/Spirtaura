@@ -25,8 +25,8 @@ export default function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-charcoal text-cream border-b border-cream/10">
-        <div className="max-w-6xl mx-auto px-5 h-20 flex items-center justify-between gap-6">
+      <header className="sticky top-0 z-40 px-4 pt-4">
+        <div className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-6 rounded-full bg-charcoal/70 backdrop-blur-xl border border-cream/10 shadow-lg shadow-charcoal/20 text-cream">
           {/* Logo — emblem + wordmark side by side */}
           <Link
             href="/"
@@ -70,7 +70,7 @@ export default function Header() {
               <PillButton
                 label={t("findUs")}
                 href="/where-to-buy"
-                variant="cream"
+                variant="dark"
                 badge="gold"
                 ariaLabel={t("findUs")}
               />
@@ -79,7 +79,7 @@ export default function Header() {
             {/* Mobile hamburger */}
             <button
               type="button"
-              className="md:hidden p-2.5 -mr-1 text-cream/70 hover:text-cream"
+              className="md:hidden p-2.5 rounded-full bg-charcoal border border-cream/10 text-cream/80 hover:text-cream transition-colors"
               aria-label={open ? t("closeMenu") : t("openMenu")}
               aria-expanded={open}
               aria-controls="mobile-nav"
@@ -126,7 +126,7 @@ export default function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="fixed inset-x-0 top-20 z-40 bg-charcoal border-b border-cream/10 shadow-lg md:hidden"
+            className="fixed inset-x-4 top-[88px] z-40 rounded-card bg-charcoal/80 backdrop-blur-xl border border-cream/10 shadow-xl shadow-charcoal/30 overflow-hidden md:hidden"
           >
             <nav aria-label="Mobile navigation">
               <ul className="flex flex-col px-5 py-3">
