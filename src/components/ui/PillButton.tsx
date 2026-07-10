@@ -11,6 +11,10 @@ type Props = {
   href?: string;
   /** Without href, renders a <button>. */
   onClick?: MouseEventHandler<HTMLButtonElement>;
+  /** Button type (ignored when href is set). */
+  type?: "button" | "submit";
+  /** Disabled state (button mode only). */
+  disabled?: boolean;
   /** Fill style. `cream` is for dark backgrounds; `outline` for light ones. */
   variant?: Variant;
   /** Trailing circular icon badge. */
@@ -75,6 +79,8 @@ export default function PillButton({
   label,
   href,
   onClick,
+  type = "button",
+  disabled = false,
   variant = "cream",
   badge = "dark",
   icon,
@@ -91,6 +97,7 @@ export default function PillButton({
     "text-xs tracking-widest uppercase font-semibold " +
     "transition-colors duration-300 " +
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold " +
+    "disabled:opacity-50 disabled:pointer-events-none " +
     `${variantClasses[variant]} ${className}`;
 
   const content = (
@@ -122,7 +129,13 @@ export default function PillButton({
   }
 
   return (
-    <button type="button" onClick={onClick} aria-label={ariaLabel} className={classes}>
+    <button
+      type={type}
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={ariaLabel}
+      className={classes}
+    >
       {content}
     </button>
   );
