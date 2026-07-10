@@ -4,6 +4,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import AddToCartButton from "@/components/cart/AddToCartButton";
+import PillButton from "@/components/ui/PillButton";
 import { defaultVariant, getCatalogProduct } from "@/lib/catalog";
 import { formatGel } from "@/lib/format";
 import { buildProductSchema, getProductMetaDescription } from "@/lib/seo";
@@ -57,7 +58,7 @@ export default async function ProductDetailPage({ params }: Props) {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
         {/* Product image */}
-        <div className="relative aspect-[2/3] bg-cream-dark">
+        <div className="relative aspect-[2/3] bg-cream-dark rounded-card overflow-hidden">
           <Image
             src={product.image}
             alt={product.name[l]}
@@ -70,7 +71,9 @@ export default async function ProductDetailPage({ params }: Props) {
 
         {/* Product info */}
         <div className="pt-4">
-          <h1 className="font-heading text-4xl mb-4">{product.name[l]}</h1>
+          <h1 className="font-heading font-black text-4xl sm:text-5xl mb-4 leading-[1.05]">
+            {product.name[l]}
+          </h1>
           <span className="gold-divider" />
 
           <div className="flex items-baseline gap-4 mt-4 mb-6">
@@ -119,12 +122,12 @@ export default async function ProductDetailPage({ params }: Props) {
               <p className="text-sm text-charcoal/50">{t("outOfStockNote")}</p>
             )}
             {!hasPrice && (
-              <Link
+              <PillButton
+                label={t("whereToBuyLink")}
                 href="/where-to-buy"
-                className="inline-block bg-charcoal text-cream px-8 py-3 text-xs tracking-widest uppercase hover:bg-gold transition-colors"
-              >
-                {t("whereToBuyLink")}
-              </Link>
+                variant="gold"
+                badge="dark"
+              />
             )}
           </div>
 

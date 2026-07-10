@@ -46,8 +46,8 @@
   "Home": {
     "heroTagline": "Craft distillery in the heart of Tbilisi",
     "locatorEyebrow": "Store Locator",
-    "locatorHeadline": "Find a\nbottle.",
-    "locatorCta": "Find a store",
+    "locatorHeadline": "Visit Us",
+    "locatorCta": "Find Our Store",
     "carouselLabel": "Product carousel",
     "filterLabel": "Filter products by category",
     "ctaProducts": "Our Spirits",
@@ -79,6 +79,7 @@
   "Products": {
     "pageTitle": "Our Spirits",
     "intro": "Every bottle is a meeting of Georgian tradition and modern craft.",
+    "filterLabel": "Filter products by category",
     "abvLabel": "ABV",
     "whereToBuyLink": "Where to buy",
     "noImageAlt": "Spirtaura — photo coming soon",
