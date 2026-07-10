@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { site } from "@content/site";
 import { getRetailersByType } from "@content/retailers";
 import RoundedCard from "@/components/ui/RoundedCard";
+import SocialButtons from "@/components/ui/SocialButtons";
 
 const NAV_LINKS = [
   { key: "products", href: "/products" },
@@ -101,30 +102,7 @@ export default function Footer() {
               <h3 className="text-cream/90 text-xs tracking-widest uppercase mb-4 font-heading">
                 {tf("followUs")}
               </h3>
-              <div className="flex gap-4">
-                {!site.social.facebook.startsWith("TODO") && (
-                  <a
-                    href={site.social.facebook}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Spirtaura on Facebook"
-                    className="text-cream/50 hover:text-cream transition-colors"
-                  >
-                    Facebook
-                  </a>
-                )}
-                {!site.social.instagram.startsWith("TODO") && (
-                  <a
-                    href={site.social.instagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Spirtaura on Instagram"
-                    className="text-cream/50 hover:text-cream transition-colors"
-                  >
-                    Instagram
-                  </a>
-                )}
-              </div>
+              <SocialButtons />
               {!site.tripAdvisorUrl.startsWith("TODO") && (
                 <a
                   href={site.tripAdvisorUrl}
