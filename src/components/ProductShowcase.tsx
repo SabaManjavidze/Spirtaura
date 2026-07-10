@@ -123,6 +123,7 @@ export default function ProductShowcase({
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
         onClickCapture={onClickCapture}
+        onDragStart={(e) => e.preventDefault()}
         className="mt-10 flex gap-4 overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-6 px-6 scroll-px-6 pb-2 select-none cursor-grab active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-gold"
       >
         {filtered.map((p) => (

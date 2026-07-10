@@ -34,15 +34,19 @@ export default function ProductCard({
     >
       <Link
         href={`/products/${product.slug}`}
-        className={`group flex flex-col h-full bg-white rounded-card overflow-hidden hover:shadow-xl transition-shadow duration-300 focus-visible:outline-2 focus-visible:outline-gold ${
-          featured ? "border border-gold/60" : ""
-        }`}
+        draggable={false}
+        className="group flex flex-col h-full rounded-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
       >
-        <div className="relative aspect-2/3 overflow-hidden bg-cream-dark">
+        <div
+          className={`relative aspect-2/3 overflow-hidden rounded-card bg-cream-dark group-hover:shadow-xl transition-shadow duration-300 ${
+            featured ? "border border-gold/60" : ""
+          }`}
+        >
           <Image
             src={product.image}
             alt={product.name[locale]}
             fill
+            draggable={false}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
             className="object-cover transition-transform duration-700 group-hover:scale-[1.05]"
           />
@@ -58,8 +62,8 @@ export default function ProductCard({
             </motion.span>
           )}
         </div>
-        <div className="p-5 flex flex-col flex-1">
-          <h3 className="font-heading text-xl mb-1 leading-tight">
+        <div className="pt-4 flex flex-col flex-1">
+          <h3 className="font-heading font-black text-2xl sm:text-3xl mb-1.5 leading-[1.05] group-hover:text-gold transition-colors">
             {product.name[locale]}
           </h3>
           <p className="text-sm text-charcoal/70 line-clamp-2 leading-relaxed flex-1">
