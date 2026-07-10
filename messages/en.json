@@ -66,6 +66,11 @@
     "visitTeaser": "Visit our distillery — see how we work and taste straight from the still.",
     "visitLink": "Plan a Visit"
   },
+  "NotFound": {
+    "title": "Page not found",
+    "message": "The page you're looking for doesn't exist or has moved.",
+    "cta": "Back home"
+  },
   "Social": {
     "eyebrow": "Share Your Spirtaura",
     "headline": "Tag us.\nJoin the craft.",
