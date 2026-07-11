@@ -12,8 +12,8 @@
 -- ─── Products (from content/products.ts) ────────────────────────────────────
 
 insert into public.products (slug, category, name, short_description, abv, image, sort) values
-  ('chacha-classic', 'chacha',
-   '{"ka": "ჭაჭა", "en": "Classic Chacha"}',
+  ('chacha', 'chacha',
+   '{"ka": "ჭაჭა", "en": "Chacha"}',
    '{"ka": "", "en": ""}', 55, '/products/chacha.jpg', 10),
   ('vodka-wheat', 'vodka',
    '{"ka": "ხორბლის არაყი", "en": "Wheat Vodka"}',
@@ -27,7 +27,7 @@ insert into public.products (slug, category, name, short_description, abv, image
   ('gin-tbilisi', 'gin',
    '{"ka": "ჯინი", "en": "Gin"}',
    '{"ka": "", "en": ""}', 43, '/products/gin.png', 50),
-  ('absinthe-green', 'absinthe',
+  ('absinthe', 'absinthe',
    '{"ka": "აბსენტი", "en": "Absinthe"}',
    '{"ka": "", "en": ""}', 65, '/products/absinthe.png', 60),
   ('versus-premium-rye', 'versus',
@@ -53,12 +53,12 @@ insert into public.product_variants (product_id, sku, size_ml, price_gel, stock_
 select p.id, v.sku, v.size_ml, v.price_gel, v.stock_qty, true
 from (values
   -- slug                  sku            size_ml  price_gel  stock_qty
-  ('chacha-classic',     'SP-CHA-500',    500,     45.00,     24),
+  ('chacha',             'SP-CHA-500',    500,     45.00,     24),
   ('vodka-wheat',        'SP-VOW-500',    500,     35.00,     24),
   ('vodka-barley',       'SP-VOB-500',    500,     35.00,     24),
   ('vodka-corn',         'SP-VOC-500',    500,     35.00,     24),
   ('gin-tbilisi',        'SP-GIN-500',    500,     55.00,     24),
-  ('absinthe-green',     'SP-ABS-500',    500,     75.00,     12),
+  ('absinthe',     'SP-ABS-500',    500,     75.00,     12),
   ('versus-premium-rye', 'SP-VER-500',    500,     65.00,     24),
   ('gift-box',           'SP-BOX-1',      null,    15.00,     50)
 ) as v(slug, sku, size_ml, price_gel, stock_qty)
@@ -78,7 +78,7 @@ from public.products b,
      public.product_variants pv
      join public.products c on c.id = pv.product_id
 where b.slug = 'tasting-trio'
-  and c.slug in ('chacha-classic', 'vodka-wheat', 'gin-tbilisi');
+  and c.slug in ('chacha', 'vodka-wheat', 'gin-tbilisi');
 
 -- ─── Cross-sells / frequently-bought-together ───────────────────────────────
 

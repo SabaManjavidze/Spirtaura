@@ -3,6 +3,7 @@
 import { useState, useRef } from 'react';
 import { useTranslations } from 'next-intl';
 import { submitInquiry } from '@/server/actions/submitInquiry';
+import PillButton from '@/components/ui/PillButton';
 
 type FormState = 'idle' | 'submitting' | 'success' | 'error';
 
@@ -44,7 +45,10 @@ export default function ContactForm() {
   }
 
   const inputClass =
-    'w-full border-b border-charcoal/25 bg-transparent py-2.5 text-sm placeholder:text-charcoal/35 focus:outline-none focus:border-gold transition-colors duration-200';
+    'w-full rounded-2xl border border-charcoal/20 bg-white px-4 min-h-[56px] py-3 text-sm placeholder:text-charcoal/35 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-colors duration-200';
+
+  const textareaClass =
+    'w-full rounded-2xl border border-charcoal/20 bg-white px-4 py-3 text-sm placeholder:text-charcoal/35 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-colors duration-200 resize-none';
 
   const labelClass = 'block text-[10px] tracking-widest uppercase mb-1.5 text-charcoal/60';
 
@@ -123,7 +127,7 @@ export default function ContactForm() {
           required
           rows={5}
           placeholder={t('messagePlaceholder')}
-          className={`${inputClass} resize-none`}
+          className={textareaClass}
         />
       </div>
 
@@ -133,13 +137,13 @@ export default function ContactForm() {
         </p>
       )}
 
-      <button
+      <PillButton
         type="submit"
         disabled={state === 'submitting'}
-        className="bg-charcoal text-cream px-10 py-3 text-[11px] tracking-widest uppercase hover:bg-gold transition-colors duration-200 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-gold"
-      >
-        {state === 'submitting' ? t('submitting') : t('submitButton')}
-      </button>
+        variant="gold"
+        badge="dark"
+        label={state === 'submitting' ? t('submitting') : t('submitButton')}
+      />
     </form>
   );
 }

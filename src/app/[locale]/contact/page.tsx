@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import ContactForm from '@/components/ContactForm';
+import RoundedCard from '@/components/ui/RoundedCard';
+import SectionHeading from '@/components/ui/SectionHeading';
+import SocialButtons from '@/components/ui/SocialButtons';
 import { site } from '@content/site';
 
 type Props = { params: Promise<{ locale: string }> };
@@ -18,15 +21,14 @@ export default async function ContactPage({ params }: Props) {
   return (
     <div className="max-w-5xl mx-auto px-6 py-16">
       {/* Page header */}
-      <div className="text-center mb-16">
-        <h1 className="font-heading text-4xl sm:text-5xl mb-4">{t('pageTitle')}</h1>
-        <span className="gold-divider mx-auto" />
-      </div>
+      <SectionHeading title={t('pageTitle')} level={1} className="mb-14" />
 
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-16">
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-8 items-start">
         {/* ── Contact info ────────────────────────────────────────── */}
-        <section>
-          <h2 className="font-heading text-2xl mb-6">{t('contactInfoTitle')}</h2>
+        <RoundedCard variant="white" padded className="sm:p-10">
+          <h2 className="font-heading font-black text-2xl mb-6">
+            {t('contactInfoTitle')}
+          </h2>
 
           <dl className="space-y-5 text-sm">
             {!site.email.startsWith('TODO') && (
@@ -89,39 +91,18 @@ export default async function ContactPage({ params }: Props) {
           </dl>
 
           {/* Social links */}
-          <div className="mt-8 flex gap-4">
-            {!site.social.instagram.startsWith('TODO') && (
-              <a
-                href={site.social.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs tracking-widest uppercase text-charcoal/50 hover:text-gold transition-colors"
-              >
-                Instagram
-              </a>
-            )}
-            {!site.social.facebook.startsWith('TODO') && (
-              <a
-                href={site.social.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs tracking-widest uppercase text-charcoal/50 hover:text-gold transition-colors"
-              >
-                Facebook
-              </a>
-            )}
-          </div>
-        </section>
+          <SocialButtons className="mt-8" />
+        </RoundedCard>
 
         {/* ── Wholesale / HoReCa form ──────────────────────────────── */}
-        <section>
-          <h2 className="font-heading text-2xl mb-2">{t('formTitle')}</h2>
-          <p className="text-charcoal/60 text-sm mb-8">{t('formSubtitle')}</p>
+        <RoundedCard variant="white" padded className="sm:p-10">
+          <h2 className="font-heading font-black text-2xl mb-2">{t('formTitle')}</h2>
+          <p className="text-charcoal/60 text-sm mb-6">{t('formSubtitle')}</p>
           <span className="gold-divider" />
-          <div className="mt-8">
+          <div className="mt-6">
             <ContactForm />
           </div>
-        </section>
+        </RoundedCard>
       </div>
     </div>
   );

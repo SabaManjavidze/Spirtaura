@@ -12,6 +12,8 @@ export type Product = {
   shortDescription: { ka: string; en: string };
   longDescription?: { ka: string; en: string };
   abv?: number;
+  retail: number;
+  wholesale: number;
   image: string;
   whereToBuyUrl?: string;
 };
@@ -19,14 +21,16 @@ export type Product = {
 export const products: Product[] = [
   // ─── Chacha ───────────────────────────────────────────────────────
   {
-    slug: "chacha-classic",
+    slug: "chacha",
     category: "chacha",
-    name: { ka: "ჭაჭა", en: "Classic Chacha" },
+    name: { ka: "ჭაჭა", en: "Chacha" },
     shortDescription: {
       ka: "",
       en: "",
     },
-    abv: 55,
+    abv: 45,
+    retail: 39,
+    wholesale: 25,
     image: "/products/chacha.jpg",
   },
 
@@ -40,6 +44,8 @@ export const products: Product[] = [
       en: "",
     },
     abv: 40,
+    retail: 39,
+    wholesale: 25,
     image: "/products/wheatvodka.jpg",
   },
   {
@@ -51,6 +57,8 @@ export const products: Product[] = [
       en: "",
     },
     abv: 40,
+    retail: 39,
+    wholesale: 25,
     image: "/products/barleyvodka.jpg",
   },
   {
@@ -62,6 +70,8 @@ export const products: Product[] = [
       en: "",
     },
     abv: 40,
+    retail: 39,
+    wholesale: 25,
     image: "/products/cornvodka.jpg",
   },
 
@@ -74,20 +84,24 @@ export const products: Product[] = [
       ka: "",
       en: "",
     },
-    abv: 43,
+    abv: 42,
+    retail: 39,
+    wholesale: 25,
     image: "/products/gin.png",
   },
 
   // ─── Absinthe ─────────────────────────────────────────────────────
   {
-    slug: "absinthe-green",
+    slug: "absinthe",
     category: "absinthe",
     name: { ka: "აბსენტი", en: "Absinthe" },
     shortDescription: {
       ka: "",
       en: "",
     },
-    abv: 65,
+    retail: 95,
+    wholesale: 80,
+    abv: 74,
     image: "/products/absinthe.png",
   },
 
@@ -104,6 +118,8 @@ export const products: Product[] = [
       ka: "",
       en: "",
     },
+    wholesale: 70,
+    retail: 85,
     abv: 40,
     image: "/products/versus.jpg",
   },

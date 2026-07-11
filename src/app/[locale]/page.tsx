@@ -1,22 +1,28 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import Image from "next/image";
-import { Link } from "@/i18n/navigation";
-import AnimatedHero from "@/components/ui/AnimatedHero";
+import StoreLocatorBanner from "@/components/StoreLocatorBanner";
 import FadeIn from "@/components/ui/FadeIn";
-import ProductCard from "@/components/ProductCard";
+import ProductShowcase from "@/components/ProductShowcase";
+import SocialSection from "@/components/SocialSection";
+import SectionHeading from "@/components/ui/SectionHeading";
+import PillButton from "@/components/ui/PillButton";
+import RoundedCard from "@/components/ui/RoundedCard";
 import JsonLd from "@/components/JsonLd";
 import SpirtauraWordmark from "@/components/Wordmark";
 import { getCatalogProducts, type CatalogProduct } from "@/lib/catalog";
-import { getRetailersByType } from "@content/retailers";
-import { site } from "@content/site";
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Metadata" });
-  return { title: t("homeTitle"), description: t("siteDescription") };
+  return {
+    title: t("homeTitle"),
+    description: t("siteDescription"),
+    alternates: {
+      canonical: `https://spirtaura.com/${locale}`,
+    },
+  };
 }
 
 export default async function HomePage({ params }: Props) {
@@ -25,179 +31,120 @@ export default async function HomePage({ params }: Props) {
   const t = await getTranslations({ locale, namespace: "Home" });
   const tp = await getTranslations({ locale, namespace: "Products" });
 
-  const buyRetailers = [
-    ...getRetailersByType("delivery"),
-    ...getRetailersByType("online"),
-  ];
-
   const products = await getCatalogProducts();
-  const categoryOrder = ["chacha", "vodka", "gin", "absinthe", "versus"] as const;
-  const previewProducts = categoryOrder
-    .map((cat) => products.find((p) => p.category === cat))
-    .filter(Boolean) as CatalogProduct[];
+  const categoryOrder = [
+    "chacha",
+    "vodka",
+    "gin",
+    "absinthe",
+    "versus",
+  ] as const;
+  // Carousel order: the five spirit families first, anything else after.
+  const showcaseProducts: CatalogProduct[] = [
+    ...categoryOrder.flatMap((cat) =>
+      products.filter((p) => p.category === cat),
+    ),
+    ...products.filter(
+      (p) => !(categoryOrder as readonly string[]).includes(p.category),
+    ),
+  ];
 
   return (
     <>
       <JsonLd />
 
-      {/* ── Hero ──────────────────────────────────────────────────── */}
-      <AnimatedHero
+      {/* ── Store locator banner (replaces hero per redesign brief) ── */}
+      <StoreLocatorBanner
+        eyebrow={t("locatorEyebrow")}
+        headline={t("locatorHeadline")}
         tagline={t("heroTagline")}
-        ctaProducts={t("ctaProducts")}
-        ctaVisit={t("ctaVisit")}
+        ctaLabel={t("locatorCta")}
       />
 
-      {/* ── About teaser ──────────────────────────────────────────── */}
-      <section className="py-24 px-6">
-        <FadeIn className="max-w-2xl mx-auto text-center">
-          <p className="text-xs tracking-widest uppercase text-gold mb-4">
-            {t("aboutSectionTitle")}
-          </p>
-          <h2 className="font-heading text-4xl sm:text-5xl mb-6 leading-tight">
-            <SpirtauraWordmark className="text-4xl sm:text-5xl" />
-          </h2>
-          <span className="gold-divider mx-auto" />
-          <p className="mt-6 text-charcoal/75 leading-relaxed text-lg">
-            {t("aboutTeaser")}
-          </p>
-          <Link
-            href="/about"
-            className="inline-flex items-center gap-2 mt-8 text-xs tracking-widest uppercase text-gold hover:gap-3 transition-all duration-300"
-          >
-            {t("aboutLink")}
-            <span aria-hidden>→</span>
-          </Link>
-        </FadeIn>
-      </section>
-
-      {/* ── Product range preview ─────────────────────────────────── */}
-      <section className="bg-cream-dark py-24">
+      {/* ── Product showcase ──────────────────────────────────────── */}
+      <section className="pt-20">
         <div className="max-w-6xl mx-auto px-6">
-          <FadeIn className="text-center mb-14">
-            <p className="text-xs tracking-widest uppercase text-charcoal/40 mb-3">
-              {t("productsIntro")}
-            </p>
-            <h2 className="font-heading text-4xl sm:text-5xl">
-              {t("productsSectionTitle")}
-            </h2>
-            <span className="gold-divider mx-auto" />
+          <FadeIn>
+            <SectionHeading
+              eyebrow={t("productsIntro")}
+              title={t("productsSectionTitle")}
+            />
           </FadeIn>
-
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-            {previewProducts.map((product, i) => (
-              <FadeIn key={product.slug} delay={i * 0.08}>
-                <ProductCard
-                  product={product}
-                  locale={l}
-                  abvLabel={tp("abvLabel")}
-                />
-              </FadeIn>
-            ))}
-          </div>
-
-          <FadeIn className="text-center mt-12">
-            <Link
+          <ProductShowcase
+            products={showcaseProducts}
+            locale={l}
+            abvLabel={tp("abvLabel")}
+            carouselLabel={t("carouselLabel")}
+            filterLabel={t("filterLabel")}
+          />
+          <FadeIn className="text-center mt-10">
+            <PillButton
+              label={t("productsLink")}
               href="/products"
-              className="inline-block bg-charcoal text-cream px-10 py-3.5 text-xs tracking-widest uppercase hover:bg-gold transition-colors duration-300"
+              variant="dark"
+              badge="gold"
+            />
+          </FadeIn>
+        </div>
+      </section>
+
+      {/* ── Social / Follow us ────────────────────────────────────── */}
+      <SocialSection />
+
+      {/* ── About & Visit teaser cards ────────────────────────────── */}
+      <section className="px-6 pb-20 pt-4">
+        <div className="max-w-6xl mx-auto grid sm:grid-cols-2 gap-6">
+          <FadeIn direction="right" className="h-full">
+            <RoundedCard
+              variant="white"
+              padded
+              className="h-full flex flex-col"
             >
-              {t("productsLink")}
-            </Link>
-          </FadeIn>
-        </div>
-      </section>
-
-      {/* ── Where to buy ──────────────────────────────────────────── */}
-      <section className="py-24 px-6">
-        <div className="max-w-4xl mx-auto">
-          <FadeIn className="text-center mb-14">
-            <h2 className="font-heading text-4xl sm:text-5xl mb-4">
-              {t("buySectionTitle")}
-            </h2>
-            <span className="gold-divider mx-auto" />
-          </FadeIn>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-            {/* In person */}
-            <FadeIn direction="right">
-              <p className="text-xs tracking-widest uppercase text-charcoal/40 mb-4">
-                {t("buyInPersonLabel")}
+              <p className="text-xs tracking-widest uppercase text-gold font-bold mb-3">
+                {t("aboutSectionTitle")}
               </p>
-              <Link
-                href="/where-to-buy"
-                className="group block border border-charcoal/12 px-7 py-6 hover:border-gold transition-colors duration-300"
-              >
-                <p className="font-heading text-2xl mb-2 group-hover:text-gold transition-colors">
-                  {site.name}
-                </p>
-                <p className="text-charcoal/55 text-sm leading-relaxed">
-                  {site.address.street}
-                </p>
-                <p className="text-charcoal/55 text-sm">{site.address.city}</p>
-              </Link>
-            </FadeIn>
-
-            {/* Online */}
-            <FadeIn direction="left">
-              <p className="text-xs tracking-widest uppercase text-charcoal/40 mb-4">
-                {t("buyOnlineLabel")}
+              <h2 className="font-heading font-black text-3xl sm:text-4xl leading-tight mb-4">
+                <SpirtauraWordmark className="text-3xl sm:text-4xl" />
+              </h2>
+              <p className="text-charcoal/70 leading-relaxed">
+                {t("aboutTeaser")}
               </p>
-              <div className="flex flex-wrap gap-3">
-                {buyRetailers.map((r) => (
-                  <a
-                    key={r.slug}
-                    href={r.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2.5 border border-charcoal/12 px-4 py-3 hover:border-gold hover:shadow-sm transition-all duration-300 text-sm"
-                  >
-                    {r.logo && (
-                      <Image
-                        src={r.logo}
-                        alt={r.name}
-                        width={22}
-                        height={22}
-                        className="rounded shrink-0"
-                      />
-                    )}
-                    {r.name}
-                  </a>
-                ))}
-                {buyRetailers.length === 0 && (
-                  <Link
-                    href="/where-to-buy"
-                    className="text-sm text-charcoal/50 underline underline-offset-2"
-                  >
-                    {t("buyOnlineLabel")} →
-                  </Link>
-                )}
+              <div className="mt-auto pt-8">
+                <PillButton
+                  label={t("aboutLink")}
+                  href="/about"
+                  variant="dark"
+                  badge="gold"
+                />
               </div>
-            </FadeIn>
-          </div>
+            </RoundedCard>
+          </FadeIn>
+          <FadeIn direction="left" delay={0.08} className="h-full">
+            <RoundedCard
+              variant="white"
+              padded
+              className="h-full flex flex-col"
+            >
+              <p className="text-xs tracking-widest uppercase text-gold font-bold mb-3">
+                {t("visitEyebrow")}
+              </p>
+              <h2 className="font-heading font-black text-3xl sm:text-4xl leading-tight mb-4">
+                {t("visitSectionTitle")}
+              </h2>
+              <p className="text-charcoal/70 leading-relaxed">
+                {t("visitTeaser")}
+              </p>
+              <div className="mt-auto pt-8">
+                <PillButton
+                  label={t("visitLink")}
+                  href="/visit"
+                  variant="gold"
+                  badge="dark"
+                />
+              </div>
+            </RoundedCard>
+          </FadeIn>
         </div>
-      </section>
-
-      {/* ── Visit teaser ──────────────────────────────────────────── */}
-      <section className="relative bg-charcoal text-cream py-28 px-6 overflow-hidden">
-        {/* Decorative background glow */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(192,160,80,0.08)_0%,transparent_70%)]" />
-        <FadeIn className="relative z-10 max-w-xl mx-auto text-center">
-          <p className="text-xs tracking-widest uppercase text-gold/70 mb-4">
-            {t("visitSectionTitle")}
-          </p>
-          <h2 className="font-heading text-4xl sm:text-5xl mb-4 leading-tight">
-            {t("visitSectionTitle")}
-          </h2>
-          <span className="gold-divider mx-auto" />
-          <p className="mt-6 text-cream/65 text-lg leading-relaxed">
-            {t("visitTeaser")}
-          </p>
-          <Link
-            href="/visit"
-            className="inline-block mt-10 bg-gold text-charcoal px-10 py-3.5 text-xs tracking-widest uppercase font-semibold hover:brightness-110 transition-all duration-300"
-          >
-            {t("visitLink")}
-          </Link>
-        </FadeIn>
       </section>
     </>
   );

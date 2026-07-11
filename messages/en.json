@@ -17,7 +17,8 @@
     "visit": "Visit",
     "contact": "Contact",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "findUs": "Find Us"
   },
   "AgeGate": {
     "question": "Are you of legal drinking age?",
@@ -38,10 +39,17 @@
     "copyright": "© {year} Spirtaura. All rights reserved.",
     "findUs": "Find Us",
     "followUs": "Follow Us",
-    "legal": "Legal"
+    "legal": "Legal",
+    "orderOnline": "Order Online",
+    "responsibleDrinking": "Please drink responsibly"
   },
   "Home": {
     "heroTagline": "Craft distillery in the heart of Tbilisi",
+    "locatorEyebrow": "Store Locator",
+    "locatorHeadline": "Visit Us",
+    "locatorCta": "Find Our Store",
+    "carouselLabel": "Product carousel",
+    "filterLabel": "Filter products by category",
     "ctaProducts": "Our Spirits",
     "ctaVisit": "Visit Us",
     "aboutSectionTitle": "Our Story",
@@ -53,17 +61,35 @@
     "buySectionTitle": "Where to Buy",
     "buyInPersonLabel": "In Person",
     "buyOnlineLabel": "Online",
+    "visitEyebrow": "Visit & Tasting",
     "visitSectionTitle": "Taste at the Source",
     "visitTeaser": "Visit our distillery — see how we work and taste straight from the still.",
     "visitLink": "Plan a Visit"
   },
+  "NotFound": {
+    "title": "Page not found",
+    "message": "The page you're looking for doesn't exist or has moved.",
+    "cta": "Back home"
+  },
+  "Social": {
+    "eyebrow": "Share Your Spirtaura",
+    "headline": "Tag us.\nJoin the craft.",
+    "followUs": "Follow Us",
+    "followAria": "Follow Spirtaura on social media",
+    "modalTitle": "Follow Spirtaura",
+    "close": "Close",
+    "instagramAria": "Follow Spirtaura on Instagram",
+    "facebookAria": "Follow Spirtaura on Facebook"
+  },
   "Products": {
     "pageTitle": "Our Spirits",
     "intro": "Every bottle is a meeting of Georgian tradition and modern craft.",
+    "filterLabel": "Filter products by category",
     "abvLabel": "ABV",
     "whereToBuyLink": "Where to buy",
     "noImageAlt": "Spirtaura — photo coming soon",
     "categories": {
+      "all": "All",
       "chacha": "Chacha",
       "vodka": "Vodka",
       "gin": "Gin",
@@ -74,7 +100,12 @@
     },
     "backToProducts": "← Back to Products",
     "outOfStockNote": "Currently out of stock — check back soon.",
-    "deliveryNote": "Delivery across Georgia. The courier may ask for ID (18+) on handover."
+    "deliveryNote": "Delivery across Georgia. The courier may ask for ID (18+) on handover.",
+    "orderOnGildia": "Order on Gildia.store",
+    "gildiaNote": "Online orders are delivered across Georgia by Gildia.store.",
+    "shopOnlyTitle": "Available at our shop",
+    "shopOnlyText": "Online ordering for this spirit is coming soon",
+    "openInMaps": "Open in Google Maps"
   },
   "Cart": {
     "title": "Your Cart",
