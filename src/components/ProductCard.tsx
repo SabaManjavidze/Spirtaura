@@ -66,15 +66,15 @@ export default function ProductCard({
           <h3 className="font-heading font-black text-2xl sm:text-3xl mb-1.5 leading-[1.05] group-hover:text-gold transition-colors">
             {product.name[locale]}
           </h3>
-          <p className="text-sm text-charcoal/70 line-clamp-2 leading-relaxed flex-1">
+          {/* <p className="text-sm text-charcoal/70 line-clamp-2 leading-relaxed flex-1">
             {product.shortDescription[locale]}
-          </p>
+          </p> */}
           <div className="flex items-baseline justify-between mt-3 gap-2">
-            {product.abv !== null && (
+            {/* {product.abv !== null && (
               <p className="text-xs text-gold tracking-wide">
                 {abvLabel}: {product.abv}%
               </p>
-            )}
+            )} */}
             {hasPrice && (
               <p className="text-base font-medium tabular-nums ml-auto">
                 {variant.compareAtPriceGel !== null &&
@@ -89,7 +89,11 @@ export default function ProductCard({
           </div>
           {hasPrice && (
             <div className="mt-3">
-              <AddToCartButton product={product} variant={variant} size="compact" />
+              <AddToCartButton
+                product={product}
+                variant={variant}
+                size="compact"
+              />
             </div>
           )}
         </div>

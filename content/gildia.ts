@@ -18,10 +18,9 @@ const gildiaBrandPage =
  * once it exists, e.g. "vodka-rye": "<listing url>".
  */
 export const gildiaProductUrls: Record<string, string> = {
-  "versus-premium-rye": "",
+  "versus-premium-rye": "https://gildia.store/en/product/ვერსუს",
   "vodka-corn": "https://gildia.store/en/product/სპირტაურა-სიმინდი",
   "vodka-barley": "https://gildia.store/en/product/სპირტაურა-ქერი",
-  // TODO (owner): replace with the exact wheat-vodka listing URL
-  "vodka-wheat": gildiaBrandPage,
+  "vodka-wheat": "https://gildia.store/en/product/სპირტაურა-ხორბლის-ვოდკა",
   "chacha": "https://gildia.store/en/product/სპირტაურა-ჭაჭა",
 };

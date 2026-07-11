@@ -41,7 +41,9 @@ export default async function HomePage({ params }: Props) {
   ] as const;
   // Carousel order: the five spirit families first, anything else after.
   const showcaseProducts: CatalogProduct[] = [
-    ...categoryOrder.flatMap((cat) => products.filter((p) => p.category === cat)),
+    ...categoryOrder.flatMap((cat) =>
+      products.filter((p) => p.category === cat),
+    ),
     ...products.filter(
       (p) => !(categoryOrder as readonly string[]).includes(p.category),
     ),
@@ -60,7 +62,7 @@ export default async function HomePage({ params }: Props) {
       />
 
       {/* ── Product showcase ──────────────────────────────────────── */}
-      <section className="py-20">
+      <section className="pt-20">
         <div className="max-w-6xl mx-auto px-6">
           <FadeIn>
             <SectionHeading
@@ -93,14 +95,20 @@ export default async function HomePage({ params }: Props) {
       <section className="px-6 pb-20 pt-4">
         <div className="max-w-6xl mx-auto grid sm:grid-cols-2 gap-6">
           <FadeIn direction="right" className="h-full">
-            <RoundedCard variant="white" padded className="h-full flex flex-col">
+            <RoundedCard
+              variant="white"
+              padded
+              className="h-full flex flex-col"
+            >
               <p className="text-xs tracking-widest uppercase text-gold font-bold mb-3">
                 {t("aboutSectionTitle")}
               </p>
               <h2 className="font-heading font-black text-3xl sm:text-4xl leading-tight mb-4">
                 <SpirtauraWordmark className="text-3xl sm:text-4xl" />
               </h2>
-              <p className="text-charcoal/70 leading-relaxed">{t("aboutTeaser")}</p>
+              <p className="text-charcoal/70 leading-relaxed">
+                {t("aboutTeaser")}
+              </p>
               <div className="mt-auto pt-8">
                 <PillButton
                   label={t("aboutLink")}
@@ -112,14 +120,20 @@ export default async function HomePage({ params }: Props) {
             </RoundedCard>
           </FadeIn>
           <FadeIn direction="left" delay={0.08} className="h-full">
-            <RoundedCard variant="white" padded className="h-full flex flex-col">
+            <RoundedCard
+              variant="white"
+              padded
+              className="h-full flex flex-col"
+            >
               <p className="text-xs tracking-widest uppercase text-gold font-bold mb-3">
                 {t("visitEyebrow")}
               </p>
               <h2 className="font-heading font-black text-3xl sm:text-4xl leading-tight mb-4">
                 {t("visitSectionTitle")}
               </h2>
-              <p className="text-charcoal/70 leading-relaxed">{t("visitTeaser")}</p>
+              <p className="text-charcoal/70 leading-relaxed">
+                {t("visitTeaser")}
+              </p>
               <div className="mt-auto pt-8">
                 <PillButton
                   label={t("visitLink")}

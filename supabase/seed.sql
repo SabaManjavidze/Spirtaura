@@ -27,7 +27,7 @@ insert into public.products (slug, category, name, short_description, abv, image
   ('gin-tbilisi', 'gin',
    '{"ka": "ჯინი", "en": "Gin"}',
    '{"ka": "", "en": ""}', 43, '/products/gin.png', 50),
-  ('absinthe-green', 'absinthe',
+  ('absinthe', 'absinthe',
    '{"ka": "აბსენტი", "en": "Absinthe"}',
    '{"ka": "", "en": ""}', 65, '/products/absinthe.png', 60),
   ('versus-premium-rye', 'versus',
@@ -58,7 +58,7 @@ from (values
   ('vodka-barley',       'SP-VOB-500',    500,     35.00,     24),
   ('vodka-corn',         'SP-VOC-500',    500,     35.00,     24),
   ('gin-tbilisi',        'SP-GIN-500',    500,     55.00,     24),
-  ('absinthe-green',     'SP-ABS-500',    500,     75.00,     12),
+  ('absinthe',     'SP-ABS-500',    500,     75.00,     12),
   ('versus-premium-rye', 'SP-VER-500',    500,     65.00,     24),
   ('gift-box',           'SP-BOX-1',      null,    15.00,     50)
 ) as v(slug, sku, size_ml, price_gel, stock_qty)

@@ -151,8 +151,8 @@ export default async function ProductDetailPage({ params }: Props) {
           {/* Not orderable online yet — self-contained shop card */}
           {!hasPrice && !gildiaUrl && (
             <div className="mt-8 bg-cream-dark rounded-card p-6 sm:p-8">
-              <p className="text-xs tracking-widest uppercase text-gold font-bold mb-3">
-                {t("shopOnlyTitle")}
+              <p className="text-md tracking-widest uppercase text-gold font-black mb-3">
+                {t("shopOnlyTitle")}!!
               </p>
               <p className="text-charcoal/75 leading-relaxed mb-5">
                 {t("shopOnlyText")}

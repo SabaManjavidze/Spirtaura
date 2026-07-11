@@ -65,7 +65,9 @@ function fromDb(row: DbRow): CatalogProduct {
         sizeMl: v.size_ml,
         priceGel: v.price_gel === null ? null : Number(v.price_gel),
         compareAtPriceGel:
-          v.compare_at_price_gel === null ? null : Number(v.compare_at_price_gel),
+          v.compare_at_price_gel === null
+            ? null
+            : Number(v.compare_at_price_gel),
         stockQty: v.stock_qty,
         isDefault: v.is_default,
       }))
