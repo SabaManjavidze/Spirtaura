@@ -36,9 +36,18 @@ export default function ProductShowcase({
     filter === "all" ? products : products.filter((p) => p.category === filter);
 
   // Mouse drag-to-scroll. Touch keeps native momentum scrolling, so we only
-  // hijack the mouse. `moved` suppresses the click on a card after a drag.
+  // hijack the mouse. Capture and snap-disable are deferred until movement
+  // crosses a threshold, so a plain click still reaches the card link.
+  // `dragged` then suppresses the click that ends a real drag.
   const scrollerRef = useRef<HTMLUListElement>(null);
-  const drag = useRef({ active: false, startX: 0, startLeft: 0, moved: false });
+  const drag = useRef({
+    active: false,
+    dragging: false,
+    dragged: false,
+    startX: 0,
+    startLeft: 0,
+  });
+  const DRAG_THRESHOLD = 5;
 
   const onPointerDown = (e: ReactPointerEvent<HTMLUListElement>) => {
     if (e.pointerType !== "mouse") return;
@@ -46,36 +55,45 @@ export default function ProductShowcase({
     if (!el) return;
     drag.current = {
       active: true,
+      dragging: false,
+      dragged: false,
       startX: e.clientX,
       startLeft: el.scrollLeft,
-      moved: false,
     };
-    el.style.scrollSnapType = "none";
-    el.setPointerCapture(e.pointerId);
   };
 
   const onPointerMove = (e: ReactPointerEvent<HTMLUListElement>) => {
     const el = scrollerRef.current;
-    if (!el || !drag.current.active) return;
-    const dx = e.clientX - drag.current.startX;
-    if (Math.abs(dx) > 4) drag.current.moved = true;
-    el.scrollLeft = drag.current.startLeft - dx;
+    const d = drag.current;
+    if (!el || !d.active) return;
+    const dx = e.clientX - d.startX;
+    if (!d.dragging) {
+      // Wait for real movement before hijacking the pointer.
+      if (Math.abs(dx) < DRAG_THRESHOLD) return;
+      d.dragging = true;
+      d.dragged = true;
+      el.style.scrollSnapType = "none";
+      el.setPointerCapture(e.pointerId);
+    }
+    el.scrollLeft = d.startLeft - dx;
   };
 
   const endDrag = (e: ReactPointerEvent<HTMLUListElement>) => {
     const el = scrollerRef.current;
-    if (!el || !drag.current.active) return;
-    drag.current.active = false;
+    const d = drag.current;
+    if (!el || !d.active) return;
+    d.active = false;
+    d.dragging = false;
     el.style.scrollSnapType = "";
     if (el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId);
   };
 
   const onClickCapture = (e: React.MouseEvent) => {
-    // Swallow the click that ends a drag so cards don't navigate.
-    if (drag.current.moved) {
+    // Swallow the click that ends a real drag so cards don't navigate.
+    if (drag.current.dragged) {
       e.preventDefault();
       e.stopPropagation();
-      drag.current.moved = false;
+      drag.current.dragged = false;
     }
   };
 
