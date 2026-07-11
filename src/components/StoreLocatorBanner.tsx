@@ -1,5 +1,5 @@
+import Image from "next/image";
 import BannerCard from "@/components/ui/BannerCard";
-import BottleShape from "@/components/ui/BottleShape";
 import PillButton from "@/components/ui/PillButton";
 import FadeIn from "@/components/ui/FadeIn";
 
@@ -26,22 +26,18 @@ export default function StoreLocatorBanner({
       <div className="max-w-6xl mx-auto">
         <BannerCard>
           <div className="relative min-h-[440px] sm:min-h-[480px] flex items-center p-8 sm:p-14">
-            {/* Decorative bottles over the ring center */}
-            <div aria-hidden className="absolute inset-0 pointer-events-none">
-              <BottleShape
-                color="gold"
-                tilt={-6}
-                className="absolute right-[14%] bottom-[10%] w-24 sm:w-28"
-              />
-              <BottleShape
-                color="green"
-                tilt={8}
-                className="absolute right-[27%] bottom-[6%] w-20 hidden sm:block"
-              />
-              <BottleShape
-                color="neutral"
-                tilt={14}
-                className="absolute right-[4%] bottom-[16%] w-16 hidden md:block"
+            {/* Product bottles photo over the ring center (decorative) */}
+            <div
+              aria-hidden
+              className="absolute inset-y-6 right-0 sm:right-6 w-[55%] sm:w-[45%] pointer-events-none select-none"
+            >
+              <Image
+                src="/visit-us.png"
+                alt=""
+                fill
+                priority
+                sizes="(max-width: 640px) 55vw, (max-width: 1152px) 45vw, 520px"
+                className="object-contain object-bottom drop-shadow-[0_16px_32px_rgba(0,0,0,0.45)]"
               />
             </div>
 
