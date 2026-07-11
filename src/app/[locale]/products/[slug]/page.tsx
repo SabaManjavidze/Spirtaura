@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import AddToCartButton from "@/components/cart/AddToCartButton";
 import PillButton from "@/components/ui/PillButton";
+import { gildiaProductUrls } from "@content/gildia";
+import { site } from "@content/site";
 import { defaultVariant, getCatalogProduct } from "@/lib/catalog";
 import { formatGel } from "@/lib/format";
 import { buildProductSchema, getProductMetaDescription } from "@/lib/seo";
@@ -36,6 +38,9 @@ export default async function ProductDetailPage({ params }: Props) {
   const variant = defaultVariant(product);
   const hasPrice = variant !== undefined && variant.priceGel !== null;
   const outOfStock = hasPrice && variant.stockQty <= 0;
+
+  const gildiaUrl = gildiaProductUrls[product.slug];
+  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${site.address.lat},${site.address.lng}`;
 
   const productSchema = buildProductSchema(
     product,
@@ -113,7 +118,7 @@ export default async function ProductDetailPage({ params }: Props) {
             </div>
           )}
 
-          {/* Buy — or brochure fallback when no price is set */}
+          {/* Buy: in-site cart and/or Gildia listing — else shop-only card */}
           <div className="mt-8 flex flex-col sm:flex-row gap-4 sm:items-center">
             {hasPrice && (
               <AddToCartButton product={product} variant={variant} />
@@ -121,20 +126,53 @@ export default async function ProductDetailPage({ params }: Props) {
             {outOfStock && (
               <p className="text-sm text-charcoal/50">{t("outOfStockNote")}</p>
             )}
-            {!hasPrice && (
+            {gildiaUrl && (
               <PillButton
-                label={t("whereToBuyLink")}
-                href="/where-to-buy"
+                label={t("orderOnGildia")}
+                href={gildiaUrl}
                 variant="gold"
                 badge="dark"
               />
             )}
           </div>
 
+          {gildiaUrl && !hasPrice && (
+            <p className="mt-6 text-xs text-charcoal/45 leading-relaxed">
+              {t("gildiaNote")}
+            </p>
+          )}
+
           {hasPrice && (
             <p className="mt-6 text-xs text-charcoal/45 leading-relaxed">
               {t("deliveryNote")}
             </p>
+          )}
+
+          {/* Not orderable online yet — self-contained shop card */}
+          {!hasPrice && !gildiaUrl && (
+            <div className="mt-8 bg-cream-dark rounded-card p-6 sm:p-8">
+              <p className="text-xs tracking-widest uppercase text-gold font-bold mb-3">
+                {t("shopOnlyTitle")}
+              </p>
+              <p className="text-charcoal/75 leading-relaxed mb-5">
+                {t("shopOnlyText")}
+              </p>
+              <address className="not-italic text-sm text-charcoal/60 space-y-1">
+                <p>
+                  {l === "ka" ? site.address.streetKa : site.address.street},{" "}
+                  {l === "ka" ? site.address.cityKa : site.address.city}
+                </p>
+                <p>{site.hours[l]}</p>
+              </address>
+              <a
+                href={mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 mt-4 text-xs tracking-widest uppercase text-gold hover:text-charcoal transition-colors"
+              >
+                {t("openInMaps")} <span aria-hidden>↗</span>
+              </a>
+            </div>
           )}
         </div>
       </div>
