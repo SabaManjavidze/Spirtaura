@@ -19,9 +19,9 @@ export type Product = {
 export const products: Product[] = [
   // ─── Chacha ───────────────────────────────────────────────────────
   {
-    slug: "chacha-classic",
+    slug: "chacha",
     category: "chacha",
-    name: { ka: "ჭაჭა", en: "Classic Chacha" },
+    name: { ka: "ჭაჭა", en: "Chacha" },
     shortDescription: {
       ka: "",
       en: "",
