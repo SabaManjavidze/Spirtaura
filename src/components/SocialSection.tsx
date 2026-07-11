@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import RoundedCard from "@/components/ui/RoundedCard";
 import PillButton from "@/components/ui/PillButton";
-import BottleShape from "@/components/ui/BottleShape";
 import FadeIn from "@/components/ui/FadeIn";
 import { site } from "@content/site";
 
@@ -70,19 +70,17 @@ export default function SocialSection() {
             }}
           />
 
-          {/* Decorative bottles, right side, varied tilt */}
-          <div aria-hidden className="absolute inset-0 pointer-events-none">
-            <BottleShape
-              tilt={-8}
-              className="absolute right-[6%] bottom-[8%] w-20 sm:w-24 text-cream/25"
-            />
-            <BottleShape
-              tilt={10}
-              className="absolute right-[19%] -bottom-[6%] w-16 sm:w-20 text-gold/35 hidden sm:block"
-            />
-            <BottleShape
-              tilt={18}
-              className="absolute right-[30%] bottom-[22%] w-12 sm:w-14 text-gold/20 hidden md:block"
+          {/* Product bottles photo, right side, mirrored (decorative) */}
+          <div
+            aria-hidden
+            className="absolute inset-y-4 right-0 sm:right-6 w-[55%] sm:w-[42%] pointer-events-none select-none"
+          >
+            <Image
+              src="/visit-us.png"
+              alt=""
+              fill
+              sizes="(max-width: 640px) 55vw, (max-width: 1152px) 42vw, 490px"
+              className="object-contain object-bottom -scale-x-100 drop-shadow-[0_16px_32px_rgba(0,0,0,0.45)]"
             />
           </div>
 
