@@ -43,7 +43,8 @@ export default function SocialButtons({ className = "" }: { className?: string }
       name: "Facebook",
       url: site.social.facebook,
       icon: <FacebookIcon />,
-      className: "bg-[#1877F2]",
+      // Darker than the #1877F2 brand blue so white text clears 4.5:1 (WCAG AA).
+      className: "bg-[#0B5CCA]",
     },
     {
       key: "instagram",

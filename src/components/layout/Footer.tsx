@@ -30,19 +30,18 @@ export default function Footer() {
         <RoundedCard variant="charcoal" className="text-cream/70">
           <div className="p-8 sm:p-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
             {/* Brand */}
-            <div>
+            <div className="flex flex-col items-center">
               <Link href="/" aria-label="Spirtaura — Home">
-                <div className="flex items-center flex-col">
-                  <Image
-                    src="/logo.png"
-                    alt="Spirtaura"
-                    width={150}
-                    height={40}
-                    className="opacity-80 mb-4"
-                  />
-                  <p className="text-xs text-cream/50 mt-2">{tf("ageStatement")}</p>
-                </div>
+                <Image
+                  src="/logo.png"
+                  alt="Spirtaura"
+                  width={150}
+                  height={40}
+                  sizes="150px"
+                  className="opacity-80 mb-4"
+                />
               </Link>
+              <p className="text-xs text-cream/60 mt-2">{tf("ageStatement")}</p>
             </div>
 
             {/* Navigation */}
@@ -138,7 +137,7 @@ export default function Footer() {
           </div>
 
           {/* Bottom bar */}
-          <div className="border-t border-cream/10 px-8 sm:px-12 py-5 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-cream/40">
+          <div className="border-t border-cream/10 px-8 sm:px-12 py-5 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-cream/60">
             <p>{tf("copyright", { year })}</p>
             <p>
               {tf("responsibleDrinking")} · {tf("ageStatement")}

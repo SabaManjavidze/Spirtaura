@@ -20,14 +20,14 @@ export default function LanguageToggle({ dark = false }: { dark?: boolean }) {
           <Link
             href={pathname}
             locale={l}
-            aria-label={l === 'ka' ? 'ქართული' : 'English'}
+            aria-label={`${l.toUpperCase()} — ${l === 'ka' ? 'ქართული' : 'English'}`}
             aria-current={l === locale ? 'true' : undefined}
             className={
               l === locale
                 ? 'text-gold font-medium'
                 : dark
-                  ? 'text-cream/50 hover:text-cream transition-colors'
-                  : 'text-charcoal/50 hover:text-charcoal transition-colors'
+                  ? 'text-cream/80 hover:text-cream transition-colors'
+                  : 'text-charcoal/60 hover:text-charcoal transition-colors'
             }
           >
             {l.toUpperCase()}

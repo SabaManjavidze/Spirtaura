@@ -26,19 +26,20 @@ export default function Header() {
   return (
     <>
       <header className="sticky top-0 z-40 px-4 pt-4">
-        <div className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-6 rounded-full bg-charcoal/70 backdrop-blur-xl border border-cream/10 shadow-lg shadow-charcoal/20 text-cream">
+        <div className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-6 rounded-full bg-charcoal/90 backdrop-blur-xl border border-cream/10 shadow-lg shadow-charcoal/20 text-cream">
           {/* Logo — emblem + wordmark side by side */}
           <Link
             href="/"
             className="shrink-0 flex items-center gap-2.5"
             aria-label="Spirtaura — Home"
           >
-            {/* Square emblem: 1024×1024 */}
+            {/* Square emblem: 1024×1024, displayed at 48px */}
             <Image
               src="/logo.png"
               alt="Spirtaura"
               width={1024}
               height={1024}
+              sizes="48px"
               className="h-12 w-auto md:h-12"
               priority
             />
