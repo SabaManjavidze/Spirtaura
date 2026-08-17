@@ -79,6 +79,7 @@ export default function SocialSection() {
               src="/visit-us.png"
               alt=""
               fill
+              loading="eager"
               sizes="(max-width: 640px) 55vw, (max-width: 1152px) 42vw, 490px"
               className="object-contain object-bottom drop-shadow-[0_16px_32px_rgba(0,0,0,0.45)]"
             />

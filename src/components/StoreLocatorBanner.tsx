@@ -35,6 +35,7 @@ export default function StoreLocatorBanner({
                 src="/visit-us.png"
                 alt=""
                 fill
+                loading="eager"
                 priority
                 sizes="(max-width: 640px) 55vw, (max-width: 1152px) 45vw, 520px"
                 className="object-contain object-bottom drop-shadow-[0_16px_32px_rgba(0,0,0,0.45)]"
